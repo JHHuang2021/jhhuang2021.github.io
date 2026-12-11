@@ -102,7 +102,8 @@
                 </div>
 
                 <div>
-                  <em>{{ post.venue }}</em>, {{ post.date | date: "%Y" }}
+                  {% assign year = post.date | date: "%Y" %}
+                  <em>{{ post.venue }}</em>{% unless post.venue contains year %}, {{ year }}{% endunless %}
                 </div>
               </div>
 
